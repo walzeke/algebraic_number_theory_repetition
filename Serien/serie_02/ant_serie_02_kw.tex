@@ -135,15 +135,25 @@
 	Let $K/F$ be a finite field extension.
 	\subsection*{(i)}
 	\begin{zz*}
-		$Tr_{K/F}\in End(K),$ where $K$ considered as $F$-vector space.
+		$Tr_{K/F}(x)\in End(K),$ for each $x
+		in K$ where $K$ considered as $F$-vector space.
 	\end{zz*}
 	\begin{proof}
-		Let $x\in K$
+		Let $x\in K.$ Then let
+		\[\varphi_x: K\to K, y\mapsto xy.\]
+		Then by assumption, $K$ is a finite dimesional $F$ vector space, thus $\mathrm{End}(K)\simeq \Mat_{n}(F),$ where $n = [K:F].$ Then by definition it holds that
+		\[Tr_{K/F}(x) = Tr\left(\Mat_{\varphi,\mathcal{B}}\right)\]
+		where $\mathcal{B} = (1, x, \dots, x^{n-1})$ forms a $F$-basis of $K$ by an algebra argument. Then we know from linear algebra that the trace of a matrix with entries in $F$ is $F$-linear thus the statement follows.
 	\end{proof}
 	\subsection*{(ii)}
 	\begin{zz*}
-		$N_{K/F}:K\to K$ is mutliplicatve.
+		$N_{K/F}(x):K\to K$ is mutliplicatve, for each $x\in K.$
 	\end{zz*}
+	\begin{proof}
+		Let $x\in K$ and let $\mathcal{B}, \varphi_x$ as in (i). Then it holds by definition, that
+		\[N_{K/F}(x) = \det(\Mat_{\varphi_x, \mathcal{B}}).\]
+		Again, we know by linear algebra that the determinant of a matrix is mutliplicative so the statement follows.
+ 	\end{proof}
 	\pagebreak
 	
 	\section*{Aufgabe 4}
@@ -170,17 +180,20 @@
 	Then we know that $(\varphi_{\zeta}(1))_{\mathcal{B}} = (\zeta)_{\mathcal{B}}$ and $(\varphi_{\zeta}(\zeta^k))_{\mathcal{B}} = (\zeta^{k+1})_{\mathcal{B}}$ for all $k\in \{1,\dots, p-3\}.$ Then we know that $P = 1+X+\dots+ X^{p-1}\in \QQ[X]$ since $p$ is prime. Since $P(\zeta) = 0,$ it follows that
 	\[(\varphi_{\zeta}(\zeta^{p-2}))_{\mathcal{B}} = (\zeta^{p-1})_{\mathcal{B}} = (-1-\zeta-\cdots - \zeta^{p-2})\]
 	This implies that
-	\[\Mat_{\varphi_{\zeta},\mathcal{B}} = \begin{pmatrix}
+	\[A = \Mat_{\varphi_{\zeta},\mathcal{B}} = \begin{pmatrix}
 		0 & 0 & 0 & \cdots & 0 & -1\\
 		1 & 0 & 0 & \cdots & \vdots & -1\\
 		0 & 1 & 0 & \cdots & \vdots & -1\\
 		0 & 0 & 1 & \ddots & \vdots &-1\\
 		0 & 0 & \ddots & \ddots & 0 & -1\\
 		0 & \cdots & \cdots & 0 & 1 & -1
-	\end{pmatrix}\]
+	\end{pmatrix}\in \Mat_{p-1}(\QQ)\]
 	\subsection*{(iii)}
 	We want to determine $Tr_{\QQ(\zeta)/\QQ}(\zeta)$ and $N_{\QQ(\zeta)/\QQ}(\zeta)$
+	\bigskip
 	
+	By Lemma 1.7, it follows that
+	\[Tr_{\QQ(\zeta)/\QQ}(\zeta)b = trace(A) = -1, \quad N_{\QQ(\zeta)/\QQ}(\zeta) = (-1)^{d-1}A_{1, d-1} = (-1)^{d-1}(-1) = (-1)^{d}\]
 	\pagebreak
 	
 \end{document}
