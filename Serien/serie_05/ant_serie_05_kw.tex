@@ -10,7 +10,7 @@
 \usepackage{fancyhdr} %% Package to create a header on each page.
 \usepackage{lastpage} %% Used for "Page X of Y" in the header.
 %% For this to work, you have to call pdflatex twice.
-\usepackage{enumerate} %% Used to change the style of enumerations (see below).
+\usepackage{enumitem} %% Used to change the style of enumerations (see below).
 
 \usepackage{amssymb} %% Definitions for math symbols.
 \usepackage{amsmath} %% Definitions for math symbols.
@@ -18,7 +18,7 @@
 \usepackage{amsfonts}
 \usepackage{mathtools}
 
-\usepackage[german]{babel}
+\usepackage[english]{babel}
 
 \usepackage{graphicx}
 \usepackage{hyperref}
@@ -54,8 +54,8 @@
 \pagestyle{fancy}
 
 \newcommand{\authorname}{Ken Walzer}
-\newcommand{\semester}{HS 2024}
-\newcommand{\course}{Elliptic curve}
+\newcommand{\semester}{HS 2023}
+\newcommand{\course}{Algebraic number theory}
 \newcommand{\homeworkNumber}{5}
 \newcommand{\Zn}{\mathcal{Z}}
 \newcommand{\Vn}{V_{\mathbb{P}^n}}
@@ -87,15 +87,77 @@
 \begin{document}
 	
 	\section*{Aufgabe 1}
-	
+	Let $K$ be a number field of degree $2.$
+	\begin{zz*}
+		There exists a $m\in \ZZ\setminus \{0,1\}$ that is square free such that
+		\[K = \QQ(\sqrt{m}).\]
+	\end{zz*}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
 	\section*{Aufgabe 2}
+	Let $m\in \ZZ$ be square free and let $m\equiv 1\pmod{4}$ and $K = \QQ(\sqrt{m}).$ We assume that $\ZZ_K$ is factorial.
+	\subsection*{(i)}
+	Let $p>2$ be a prime number and let $k\in \ZZ$ satisfying that
+	\[p\mid k^2 - k + \frac{1-m}{4}.\]
+	\begin{zz*}
+		It holds that $p$ is not prime in $\ZZ_K.$
+	\end{zz*}
+	\begin{proof}
+		content...
+	\end{proof}
 	
+	\subsection*{(ii)}
+	Let $p>2$ be a prime number and let $k\in \ZZ$ satisfying that
+	\[p\mid k^2 - k + \frac{1-m}{4}.\]
+	\begin{zz*}
+		There exist $u,v\in \ZZ_K$ satisfying that $p = uv$ and $N_{K/\QQ}(u) = p.$
+	\end{zz*}
+	\begin{proof}
+		content...
+	\end{proof}
+	
+	\subsection*{(iii)}
+	Let $p\in \ZZ$ be a prime number, such that $p = N_{K/\QQ}(u),$ for a $u\in \ZZ_K.$
+	\begin{zz*}
+		This yields that $p\geq \frac{1-m}{4}.$
+	\end{zz*}
+	\begin{proof}
+		content...
+	\end{proof}
+	
+	\subsection*{(iv)}
+	Let $m<-3$ be an integer. 
+	\begin{zz*}
+		Every number of the form
+		\[k^2-k+\frac{1-m}{4} \text{ with } k\in \{0,1,\dots, \frac{-3-m}{4}\}\]
+		forms a prime number of $\ZZ.$
+	\end{zz*}
+	\begin{proof}
+		content...
+	\end{proof}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
-	\section*{Aufgabe 3}
-	
+	\section*{Aufgabe 3 (continue of exercise 6 sheet 4)}
+	Let $m\in \ZZ\setminus\{0,\pm1\}$ be square free. Then $P = X^3-m\in \QQ[X]$ is irreducible. We denote the
+	\[K = \QQ[X]/(X^3-m)\]
+	and $x = \bar{X}$ in $K.$
+	\begin{zz*}
+		It holds that
+		\begin{enumerate}
+			\item [(ii)] For any $a,b,c\in \QQ,$ it holds that 
+			\[N_{K/\QQ}(a+bx+cx^2) = a^3+mb^3+m^2c^3-3mabc.\]
+			\item We assume that $m = 2,$ thus $x^3 = 2.$
+			
+			Then it holds that $1-x\in \ZZ_K^*$ and the diophantine equation
+			\begin{equation}
+				\label{eq:s3_ex3_3}
+				a^3+2b + 4c^3 - 6abc - 1=0
+			\end{equation}
+			has infinite many equations $(a,b,c)\in \ZZ^3$
+		\end{enumerate}
+	\end{zz*}
 	\pagebreak
 	
 	\section*{Aufgabe 4}
