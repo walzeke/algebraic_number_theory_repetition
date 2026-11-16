@@ -10,7 +10,7 @@
 \usepackage{fancyhdr} %% Package to create a header on each page.
 \usepackage{lastpage} %% Used for "Page X of Y" in the header.
 %% For this to work, you have to call pdflatex twice.
-\usepackage{enumerate} %% Used to change the style of enumerations (see below).
+\usepackage{enumitem} %% Used to change the style of enumerations (see below).
 
 \usepackage{amssymb} %% Definitions for math symbols.
 \usepackage{amsmath} %% Definitions for math symbols.
@@ -18,7 +18,7 @@
 \usepackage{amsfonts}
 \usepackage{mathtools}
 
-\usepackage[german]{babel}
+\usepackage[english]{babel}
 
 \usepackage{graphicx}
 \usepackage{hyperref}
@@ -54,9 +54,9 @@
 \pagestyle{fancy}
 
 \newcommand{\authorname}{Ken Walzer}
-\newcommand{\semester}{HS 2024}
-\newcommand{\course}{Elliptic curve}
-\newcommand{\homeworkNumber}{5}
+\newcommand{\semester}{HS 2023}
+\newcommand{\course}{Algebraic number theory}
+\newcommand{\homeworkNumber}{3}
 \newcommand{\Zn}{\mathcal{Z}}
 \newcommand{\Vn}{V_{\mathbb{P}^n}}
 \newcommand{\RR}{\mathbb{R}}
@@ -87,19 +87,90 @@
 \begin{document}
 	
 	\section*{Aufgabe 1}
-	
+	Let $R$ be a ring and let $I,J\subseteq R$ be some ideals.
+	\begin{zz*}It holds that
+		\begin{enumerate}[label = (\roman*)]
+			\item $I\cap J\subseteq R$ forms an ideal
+			\item $I+J\subseteq R$ forms an ideal.
+			\item $IJ\subseteq R$ forms an ideal.
+			\item $IJ\subseteq I\cap J$ and $I\cup J\subseteq I+J.$
+			\item $IJ = I\cap J$ does not hold in general.
+		\end{enumerate}
+	\end{zz*}
+	\begin{proof}
+		By definition of being an ideal, in particulary an additive group, it holds that $I\cap J,I+J,IJ\neq \emptyset.$
+		\begin{enumerate}[label=(\roman*)]
+			\item Let $a,b\in I\cap J,$ and $r\in R.$ Then $a-b\in I,J,$ and $ra\in I,J$ since $I,J$ are ideals. It follows that $I\cap J$ forms an ideal.
+			\item Let $a,b\in I+J, r\in R.$ Then there are $a_1,b_1\in I, a_2,b_2\in J$ such that $a= a_1+a_2, b= b_1+b_2.$ Then by $a_1-b_1, ra_1\in I$ and $ra_2,a_2-b_2\in J.$ And it holds that
+			\[a-b = a_1-b_1 + a_2-b_2 = \underbrace{(a_1 - b_1)}_{\in I} + \underbrace{(a_2 - b_2)}_{\in J}\in I+J,\quad r(a) = ra_1 + ra_2\in I+J\]
+			It follows that $I+J\subseteq R$ forms an ideal.
+			\item Let $a,b\in IJ$ and $r\in R.$ Then $a,b$ are finte sums of elements of the form $a_ia_j,\ b_ib_j,$ where $a_i,b_i\in I,\ a_j,b_j\in J,$ for some $i\in \NN.$
+			But then, $a-b$ is a finite sum of such elements, hence $a-b\in IJ.$ Since $r(a_ia_j) = ra_i\in I, a_j\in J,$ and $a$ a finite sum we get by distributivity that $ra\in IJ.$
+			\item Let $a\in IJ.$ Let $a_i,a_j$ as in (iii). Then for each $(i,j)\in \NN^2,$ it holds that $a_i\in I\subseteq R, a_j\in J\subseteq R.$ So by $I,J$ being ideals it holds that $a_ia_j\in I\cap J.$ By (i) it holds that $I\cap J$ forms an ideal thus is additively closed, which gives us that $a\in I\cap J$ which gives the inclusion $IJ\subseteq I\cap J.$ Then let $a\in I\cup J.$ Then $a\in I$ or $a\in J.$ Since $0\in I,J,$ it holds that $a + 0 \in I+J.$ Since $I+J$ forms an ideal in particular a additive subgroup (which is abelian) so the second inclusion follows.
+			\item We assume that $R = \ZZ, I = 2\ZZ, J = 4\ZZ.$ Then it holds that $4\in I\cap J,$ since $2\mid 4.$
+			
+			We assume that $4\in IJ.$ But then there are $a_1,\dots, a_n\in I, b_1,\dots, b_n\in J,$ for a $n\in \NN$ such that
+			\[4 = a_1b_1+\cdots +a_nb_n.\]
+			Since $a_i\in 2\ZZ,\ b_i\in 4\ZZ,$ we can denote $d_i = \frac{a_i}{2}\in \ZZ,\ c_i = \frac{b_i}{4}\in \ZZ$ for each $i\in \{1,\dots, n\},$ and we can write
+			\[4 = \sum_{i=1}^na_ib_i = \sum_{i=1}^n2\cdot d_i\cdot 4\cdot c_i = 8\cdot \sum_{i=1}^n\underbrace{d_ic_i}_{\in \ZZ}\in \ZZ.\]
+			But this implie that $8|4$ which is absurd. It follows that $4\notin IJ.$
+		\end{enumerate}
+	\end{proof}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
 	\section*{Aufgabe 2}
-	
+	Let $R$ be a ring and let $I,J,K\subseteq R$ be some ideals.
+	\begin{zz*}
+		It holds that
+		\[I(J+K) = IJ + IK.\]
+	\end{zz*}
+	\begin{proof}
+		For each $n\in \NN$ and $(a_i,b_i,c_i)\in I\times J\times K$ for each $i\in \{1,\dots, n\},$ it holds That
+		\[\sum_{i=1}^na_i(b_i+c_i) = \sum_{i=1}^na_i + a_ic_i = \sum_{i=1}^na_ib_i+ \sum_{i=1}^na_ic_i.\]
+		Since any element of $I(J+K)$ can be written in form of left hand side and any element of $IJ+IK$ can be written as th right hand side of this equation, the equality $I(J+K) = IJ+IK$ follows.
+	\end{proof}
 	\pagebreak
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	
-	\section*{Aufgabe 3}
-	
+	\section*{Aufgabe 3}Let $d>1$ be some integer.
+	\begin{zz*}
+		It holds that $\ZZ[\sqrt{d}i]^* = \{\pm1\}.$
+	\end{zz*}
+	\begin{proof}
+		We denote $R = \ZZ[\sqrt{d}i]^*.$ Then it holds that $\{\pm1\}\subseteq R^*.$
+		Let $a\in R^*.$ Then there are some $a_1,a_2,b_1,b_2\in \ZZ,$ satisfying that
+		\[ab = (a_1+a_2\sqrt{d}i)b= 1, \text{ where } b = b_1+b_2\sqrt{d}i.\]
+		We know that the absolute value from $\CC.$ Forms norm of the number field $K = \QQ(\sqrt{d}i)$ And that it is mutliplicative. It follows that
+		\[1 = |ab|^2 = |a|^2|b|^2 = (a_1^2+a_2^2d)(b_1^2+b_2^2d)\]
+		Since $b\neq 0$ and $b_1,b_2\in\ZZ_{\geq0}.$ It holds that $|b|^2\geq 1.$ So it follows that
+		\[1 = (a_1^2+a_2^2d)(b_1^2+b_2^2d)\geq (a_1^2+a_2^2d)\geq a_2^2d\]
+		Since $d>1$ and $a_2^2\in \ZZ,$ it follows that $a_2 = 0.$ But then $1\geq a_1^2,$ gives us $a_1 = \pm1,$ thus $a = \pm1.$ It follows that $\ZZ[\sqrt{d}i]^* = \{\pm1\}.$
+	\end{proof}
 	\pagebreak
 	
 	\section*{Aufgabe 4}
-	
+	Let $K,L$ be some number fields and let $\varphi:K\to L$ be a Ring homomorphism.
+	\begin{zz*}
+		It holds that $\varphi(\ZZ_k)\subseteq \ZZ_L.$
+	\end{zz*}
+	\begin{proof}
+		Let $y\in \varphi(\ZZ_k).$ Then there is a $x\in \ZZ_K,$ such that $\varphi(x) = y.$ By Lemma 1.26, it holds that $P = \min(\QQ, x)\in \ZZ[X].$
+		\begin{claim*}
+			It holds that $\varphi\mid_{\QQ}. = id.$
+		\end{claim*}
+		Since $K,L$ are field extensions of $\QQ,$ it holds that $\varphi(1) = 1.$ Then let $\frac{n}{m}\in \QQ.$ We may Assume that $m,n$ are coprime. Then by universal property of localiztations, we can deduce that
+		\[\begin{split}
+			\varphi\left(\frac{n}{m}\right) &= \varphi(n)\varphi(m)^{-1} = \varphi\left(\sum_{i=1}^n 1\right)\left(\sum_{i=1}^m 1\right)^{-1} = \left(\sum_{i=1}^n\varphi(1)\right)\left(\sum_{i=1}^{m}\varphi(1)\right)^{-1}\\
+			&= \left(\sum_{i=1}^n 1\right)\left(\sum_{i=1}^{m}1\right)^{-1} = n\cdot m^{-1}\\
+			&= \frac{n}{m}
+		\end{split}\]
+		and our claim follows. This in particulary implies that $\varphi$ forms a $\QQ$-homomorphism.
+		
+		Then we can extend $\varphi$ to $\varphi: K[X]to L[X],$ where $\varphi\mid_{K} = \varphi$ and $X\mapsto X.$ By an algebra argument, we know that
+		\[\varphi(P)(\varphi(x)) = \varphi(P)(y) = 0\]
+		Since $P\in \ZZ[X]\subseteq \QQ[X],$ it holds that $P(y) = \varphi(P)(y) = 0.$ It follows that $y\in \ZZ_L$ and we can conclude.
+	\end{proof}
 	\pagebreak
 	
 \end{document}
