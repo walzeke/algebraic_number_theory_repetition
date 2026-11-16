@@ -10,7 +10,7 @@
 \usepackage{fancyhdr} %% Package to create a header on each page.
 \usepackage{lastpage} %% Used for "Page X of Y" in the header.
 %% For this to work, you have to call pdflatex twice.
-\usepackage{enumerate} %% Used to change the style of enumerations (see below).
+\usepackage{enumitem} %% Used to change the style of enumerations (see below).
 
 \usepackage{amssymb} %% Definitions for math symbols.
 \usepackage{amsmath} %% Definitions for math symbols.
@@ -18,7 +18,7 @@
 \usepackage{amsfonts}
 \usepackage{mathtools}
 
-\usepackage[german]{babel}
+\usepackage[english]{babel}
 
 \usepackage{graphicx}
 \usepackage{hyperref}
@@ -54,9 +54,9 @@
 \pagestyle{fancy}
 
 \newcommand{\authorname}{Ken Walzer}
-\newcommand{\semester}{HS 2024}
-\newcommand{\course}{Elliptic curve}
-\newcommand{\homeworkNumber}{5}
+\newcommand{\semester}{FS 2023}
+\newcommand{\course}{Algebraic number theory}
+\newcommand{\homeworkNumber}{4}
 \newcommand{\Zn}{\mathcal{Z}}
 \newcommand{\Vn}{V_{\mathbb{P}^n}}
 \newcommand{\RR}{\mathbb{R}}
@@ -87,19 +87,74 @@
 \begin{document}
 	
 	\section*{Aufgabe 1}
+	Let $F = \FF_2(T), K = F(\sqrt{T}).$
+	\subsection*{(i)}
+	\begin{zz*}
+		It holds that $K/F$ forms a field extension of degree $2.$
+	\end{zz*}
+	\begin{proof}
+		It holds that $\sqrt{T}^2 = T\in F,$ thus $K/F$ is finite and in particlaur $[K:F]\leq 2.$ But then we claim that $\sqrt{T}\notin F.$ Indeed. Assuming $\sqrt{T}\in F,$ this gives that $X^2-T$ is reducible over $F(X).$ By an algebra argument it follows that it is reducible over $\FF_2[T](X).$ But this means that $\sqrt{T}\in \FF_2[T],$ which is definition absurd. It follows that $K\neq F,$ thus $[K:F]>1.$ It follows that $[K:F] = 2.$
+	\end{proof}
 	
+	\subsection*{(ii)}
+	\begin{zz*}
+		It holds that $TR_{K/F}(x) = 0$ for each $x\in K.$
+	\end{zz*}
+	
+	\subsection*{(iii)}
+	\begin{zz*}
+		It holds that $\Delta_{K/F}(x_1,x_2) = 0$ for all $x_1,x_2\in K.$
+	\end{zz*}
 	\pagebreak
 	
 	\section*{Aufgabe 2}
-	
+	Let $K$ be a nummber field. Let $x\in \ZZ_K.$
+	\begin{zz*}
+		It holds that
+		\[x\in \ZZ_K^* \Leftrightarrow N_{K/Q}(x) = \pm1.\]
+	\end{zz*}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
 	\section*{Aufgabe 3}
-	
+	Let $m>2$ be square free integer with $m\equiv 2,3\pmod{4}$ and $K = \QQ(\sqrt{m}).$ Let $x\in \ZZ_K^*$ with $x\neq \pm1.$
+	\begin{zz*}
+		There are some $a,b\ZZ$ with $b\neq 0,$ satisfying that $b\neq 0$ and
+		\[a^2 - mb^2 = 1.\]
+	\end{zz*}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
 	\section*{Aufgabe 4}
-	
+	Let $K,L$ be some number fields and let $\varphi:K\to L$ be a ringisomorphism.
+	\begin{zz*}
+		It holds that 
+		\begin{enumerate}[label = (\roman*)]
+			\item $TR_{K/\QQ}(x) = Tr_{L/\QQ}(\varphi(x))$ for all $x\in K.$
+			\item $\Delta_{K} = \Delta_{L}$
+		\end{enumerate}
+	\end{zz*}
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
+	\section*{Aufgabe 5}
+	Let $m,n\in \ZZ\setminus\{0,1\}$ both square free. We assume that $\QQ(\sqrt{m}) \simeq \QQ(\sqrt{n})$ as rings.
+	\begin{zz*}
+		It holds that $m = n.$
+	\end{zz*}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\pagebreak
+	
+	\section*{Aufgabe 6}
+	Let $m\in \ZZ\setminus\{0,\pm1\}$ be square free. Then $P = X^3-m\in \QQ[X]$ is irreducible. We denote the
+	\[K = \QQ[X]/(X^3-m)\]
+	and $x = \bar{X}$ in $K.$ ($K = \QQ(\bar{X}) \simeq \QQ(\sqrt{m})$)
+	
+	\begin{zz*}
+		It holds that
+		\begin{enumerate}
+			\item [(i)] $\Delta_{K/\QQ}(1,x,x^2) = -3^3m^2.$
+		\end{enumerate}
+	\end{zz*}
 \end{document}
