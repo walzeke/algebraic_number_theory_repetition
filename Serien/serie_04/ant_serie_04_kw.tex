@@ -98,13 +98,39 @@
 	
 	\subsection*{(ii)}
 	\begin{zz*}
-		It holds that $TR_{K/F}(x) = 0$ for each $x\in K.$
+		It holds that $Tr_{K/F}(x) = 0$ for each $x\in K.$
 	\end{zz*}
+	\begin{proof}
+		Let $x\in K.$ Since $[F:K] = 2,$ we get that $\mathcal{B} = (1,\sqrt{T})$ forms a basis of $K$ over $F.$ By definition, it holds that
+		\[\Mat_{\varphi_x,\mathcal{B}}(F) = \begin{pmatrix}
+			\varphi_x(1)_{\mathcal{B}} & \varphi_x(\sqrt{T})_{\mathcal{B}}
+		\end{pmatrix},\]
+		where $\varphi_x:K\to K$ is the endomorphism given by $y\mapsto xy.$ Since $\mathcal{B}$ a $F$-Basis of $K$ there exist $x_1,x_2\in F,$ such that $x= x_1 + x_2\sqrt{T}$ and it holds that
+		\[\varphi_x(1)_{\mathcal{B}} = (x)_{\mathcal{B}} = \left(\begin{array}{c}
+					x_1\\
+					x_2
+				\end{array}\right),\quad \varphi_x(\sqrt{T})_{\mathcal{B}} = (x_1\sqrt{T} + x_2T)_{\mathcal{B}} = \left(\begin{array}{c}
+				x_2T\\x_1
+				\end{array}\right)\]
+			It follows that 
+		\[\Mat_{\varphi_x,\mathcal{B}}(F) = \begin{pmatrix}
+			x_1 & x_2T\\
+			x_2 & x_1
+		\end{pmatrix}\]
+		Then it holds by definition that
+		\[Tr_{K/F}(x) = trace\left(\Mat_{\varphi_x,\mathcal{B}}(F)\right) = 2x_1 = 0 \text{ in } F\]
+		(by $\mathrm{char}(F) = 2$) and we can conclude.
+	\end{proof}
 	
 	\subsection*{(iii)}
 	\begin{zz*}
 		It holds that $\Delta_{K/F}(x_1,x_2) = 0$ for all $x_1,x_2\in K.$
 	\end{zz*}
+	\begin{proof}
+		Let $x_1,x_2\in K.$ We denote $A \in \Mat_2(F)$ given by $A_{ij} = Tr_{K/F}(x_ix_j)$ for $i,j\in \{1,2\}.$ Then 
+		\[\Delta_{K/F}(x_1,x_2) = \det(A)^2\]
+		by definition. But since $x_ix_j\in K$ for each $i,j\in \{1,2\},$ we get by (ii) that $Tr_{K/F}(x_ix_j) = 0$ for each $i,j\in \{1,2\}$ which gives us that $\Delta_{K/F}(x) = 0$ and we can conclude.
+	\end{proof}
 	\pagebreak
 	
 	\section*{Aufgabe 2}
@@ -113,6 +139,9 @@
 		It holds that
 		\[x\in \ZZ_K^* \Leftrightarrow N_{K/Q}(x) = \pm1.\]
 	\end{zz*}
+	\begin{proof}
+		
+	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
@@ -122,6 +151,9 @@
 		There are some $a,b\ZZ$ with $b\neq 0,$ satisfying that $b\neq 0$ and
 		\[a^2 - mb^2 = 1.\]
 	\end{zz*}
+	\begin{proof}
+		content...
+	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
