@@ -127,7 +127,7 @@
 	\end{zz*}
 	\begin{proof}
 		For each $n\in \NN$ and $(a_i,b_i,c_i)\in I\times J\times K$ for each $i\in \{1,\dots, n\},$ it holds That
-		\[\sum_{i=1}^na_i(b_i+c_i) = \sum_{i=1}^na_i + a_ic_i = \sum_{i=1}^na_ib_i+ \sum_{i=1}^na_ic_i.\]
+		\[\sum_{i=1}^na_i(b_i+c_i) = \sum_{i=1}^na_ib_i + a_ic_i = \sum_{i=1}^na_ib_i+ \sum_{i=1}^na_ic_i.\]
 		Since any element of $I(J+K)$ can be written in form of left hand side and any element of $IJ+IK$ can be written as th right hand side of this equation, the equality $I(J+K) = IJ+IK$ follows.
 	\end{proof}
 	\pagebreak
@@ -141,7 +141,7 @@
 		We denote $R = \ZZ[\sqrt{d}i]^*.$ Then it holds that $\{\pm1\}\subseteq R^*.$
 		Let $a\in R^*.$ Then there are some $a_1,a_2,b_1,b_2\in \ZZ,$ satisfying that
 		\[ab = (a_1+a_2\sqrt{d}i)b= 1, \text{ where } b = b_1+b_2\sqrt{d}i.\]
-		We know that the absolute value from $\CC.$ Forms norm of the number field $K = \QQ(\sqrt{d}i)$ And that it is mutliplicative. It follows that
+		We know that the absolute value from $\CC$ is mutliplicative. It follows that
 		\[1 = |ab|^2 = |a|^2|b|^2 = (a_1^2+a_2^2d)(b_1^2+b_2^2d)\]
 		Since $b\neq 0$ and $b_1,b_2\in\ZZ_{\geq0}.$ It holds that $|b|^2\geq 1.$ So it follows that
 		\[1 = (a_1^2+a_2^2d)(b_1^2+b_2^2d)\geq (a_1^2+a_2^2d)\geq a_2^2d\]
@@ -152,22 +152,22 @@
 	\section*{Aufgabe 4}
 	Let $K,L$ be some number fields and let $\varphi:K\to L$ be a Ring homomorphism.
 	\begin{zz*}
-		It holds that $\varphi(\ZZ_k)\subseteq \ZZ_L.$
+		It holds that $\varphi(\ZZ_K)\subseteq \ZZ_L.$
 	\end{zz*}
 	\begin{proof}
 		Let $y\in \varphi(\ZZ_k).$ Then there is a $x\in \ZZ_K,$ such that $\varphi(x) = y.$ By Lemma 1.26, it holds that $P = \min(\QQ, x)\in \ZZ[X].$
 		\begin{claim*}
 			It holds that $\varphi\mid_{\QQ}. = id.$
 		\end{claim*}
-		Since $K,L$ are field extensions of $\QQ,$ it holds that $\varphi(1) = 1.$ Then let $\frac{n}{m}\in \QQ.$ We may Assume that $m,n$ are coprime. Then by universal property of localiztations, we can deduce that
+		Since $K,L$ are field extensions of $\QQ,$ it holds that $\varphi(1) = 1.$ Then let $\frac{n}{m}\in \QQ.$ We may assume that $m,n$ are coprime and $m>0.$ Then by universal property of localiztations, we can deduce that
 		\[\begin{split}
-			\varphi\left(\frac{n}{m}\right) &= \varphi(n)\varphi(m)^{-1} = \varphi\left(\sum_{i=1}^n 1\right)\left(\sum_{i=1}^m 1\right)^{-1} = \left(\sum_{i=1}^n\varphi(1)\right)\left(\sum_{i=1}^{m}\varphi(1)\right)^{-1}\\
-			&= \left(\sum_{i=1}^n 1\right)\left(\sum_{i=1}^{m}1\right)^{-1} = n\cdot m^{-1}\\
+			\varphi\left(\frac{n}{m}\right) &= \varphi(n)\varphi(m)^{-1} = \varphi\left(\sum_{i=1}^{|n|} \mathrm{sign}(n)(n)1\right)\varphi\left(\sum_{i=1}^m 1\right)^{-1} = \left(\sum_{i=1}^{|n|}\mathrm{sign}(n)\varphi(1)\right)\left(\sum_{i=1}^{m}\varphi(1)\right)^{-1}\\
+			&= \left(\sum_{i=1}^{|n|} \mathrm{sign}(n)1\right)\left(\sum_{i=1}^{m}1\right)^{-1} = n\cdot m^{-1}\\
 			&= \frac{n}{m}
 		\end{split}\]
 		and our claim follows. This in particulary implies that $\varphi$ forms a $\QQ$-homomorphism.
 		
-		Then we can extend $\varphi$ to $\varphi: K[X]to L[X],$ where $\varphi\mid_{K} = \varphi$ and $X\mapsto X.$ By an algebra argument, we know that
+		Then we can extend $\varphi$ to $\varphi: K[X]\to L[X],$ where $\varphi\mid_{K} = \varphi$ and $X\mapsto X.$ By an algebra argument, we know that
 		\[\varphi(P)(\varphi(x)) = \varphi(P)(y) = 0\]
 		Since $P\in \ZZ[X]\subseteq \QQ[X],$ it holds that $P(y) = \varphi(P)(y) = 0.$ It follows that $y\in \ZZ_L$ and we can conclude.
 	\end{proof}
