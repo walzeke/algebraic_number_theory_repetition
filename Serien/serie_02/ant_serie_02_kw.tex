@@ -88,13 +88,13 @@
 \begin{document}
 	
 	\section*{Aufgabe 1}
-	Let $\varphi = \frac{\sqrt{5} + 1}{2}$ embedded into $\QQ$
+	Let $\varphi = \frac{\sqrt{5} + 1}{2}$ embedded into $\RR.$
 	\begin{zz*}
 		It holds that
 		\begin{enumerate}[label = (\roman*)]
 			\item $\varphi$ is integer over $\ZZ$
 			\item $\varphi^{-1}$ is integer over $\ZZ.$
-			\item The ring $\ZZ[\varphi]$ is infinite.
+			\item $\ZZ[\varphi]^*$ is infinite.
 		\end{enumerate}
 	\end{zz*}
 	\begin{proof}
@@ -111,11 +111,9 @@
 			Thus
 			\[1 = (\varphi\cdot \varphi(\varphi^2 - 3))^2 = \varphi\cdot \varphi^3(\varphi^2 - 3)^2\]
 			It follows that $\varphi^{-1} = \varphi^3(\varphi^2-3)^2.$ Then we know that the integral elements over a ring form a ring, thus $\varphi^{-1}$ is integral as well.
-			\item We define a map $f: \ZZ\to \ZZ[\varphi],$ given by
-			\[f: z\mapsto z\cdot \varphi.\]
-			We claim that this map is injective. Indeed, let $s,t\in \ZZ,$ such that $f(s) = f(t).$ This gives
-			\[s\varphi = t\varphi.\]
-			Thus $(s-t)\varphi = 0.$ But $\varphi\in \QQ\setminus\{0\}$ where $\QQ$ a field so in particualr a integral domain. It follows that $s = t$ and this gives us, that $f$ is injective. Since $\ZZ$ is infinte and $Im(f)\subseteq\ZZ[i]$ it follows that $\ZZ[i]$ is infinite as well.
+			\item Let $M = \{\varphi^n:n\in \NN\}\subseteq \ZZ[\varphi].$ Then we define $\psi: \NN\to M, n\mapsto \varphi^n.$ We claim that $\psi$ is injective. Indeed, for any $l\in \NN,$ it holds that
+			\[(\sqrt{5}+1)^l > 2^l \text{ since } (\sqrt{5}+1)>2, \text{ thus } \varphi^l \neq 1.\]
+			So it follows that $M$ is infinite. Then it holds for any $n\in\NN,$ that $\varphi^n\cdot \varphi^{-n} = 1$ and $\varphi^{-n} = (\varphi^{-1})^n\in \ZZ[\varphi]$ by (ii). It follows that $M\subseteq \ZZ[\varphi^*]$ and we can conclude.
 		\end{enumerate}
 	\end{proof}
 	\pagebreak
@@ -135,29 +133,27 @@
 	Let $K/F$ be a finite field extension.
 	\subsection*{(i)}
 	\begin{zz*}
-		$Tr_{K/F}(x)\in End(K),$ for each $x
-		in K$ where $K$ considered as $F$-vector space.
+		$Tr_{K/F}(x)\in hom_F(K, F),$ for each $x
+		\in K$ where $K$ considered as $F$-vector space.
 	\end{zz*}
 	\begin{proof}
 		Let $x\in K.$ Then let
 		\[\varphi_x: K\to K, y\mapsto xy.\]
-		Then by assumption, $K$ is a finite dimesional $F$ vector space, thus $\mathrm{End}(K)\simeq \Mat_{n}(F),$ where $n = [K:F].$ Then by definition it holds that
-		\[Tr_{K/F}(x) = Tr\left(\Mat_{\varphi,\mathcal{B}}\right)\]
-		where $\mathcal{B} = (1, x, \dots, x^{n-1})$ forms a $F$-basis of $K$ by an algebra argument. Then we know from linear algebra that the trace of a matrix with entries in $F$ is $F$-linear thus the statement follows.
+		Then by assumption, $K$ is a finite dimesional $F$ vector space, thus $\mathrm{End}(K)\simeq \Mat_{n}(F),$ where $n = [K:F].$ Thus there exits an unique matrix $A$ that represents $\varphi_x.$ By definition it holds that $Tr_{K/F}(x) = trace(A).$ We know that from linear algebra, that the trace functional on $\Mat_n(F)$ is $F$-linear so our statement follows.
 	\end{proof}
 	\subsection*{(ii)}
 	\begin{zz*}
 		$N_{K/F}(x):K\to K$ is mutliplicatve, for each $x\in K.$
 	\end{zz*}
 	\begin{proof}
-		Let $x\in K$ and let $\mathcal{B}, \varphi_x$ as in (i). Then it holds by definition, that
-		\[N_{K/F}(x) = \det(\Mat_{\varphi_x, \mathcal{B}}).\]
-		Again, we know by linear algebra that the determinant of a matrix is mutliplicative so the statement follows.
+		Let $x\in K$ and let $\varphi_x, A$ as in (i). Then it holds by definition, that
+		\[N_{K/F}(x) = \det(A)\]
+		Again, we know by linear algebra that the determinant of a matrix is mulitplicative so the statement follows.
  	\end{proof}
 	\pagebreak
 	
 	\section*{Aufgabe 4}
-	Let $p\geq 2$ be a prime number. and $\zeta = \exp\left(\frac{2\pi i}{p}\right).$
+	Let $p> 2$ be a prime number. and $\zeta = \exp\left(\frac{2\pi i}{p}\right).$
 	\subsection*{(i)}
 	\begin{zz*}
 		It holds that $\mathcal{B} = (1,\zeta\dots, \zeta^{p-2})$ forms a basis of $\QQ(\zeta)$ as A $\QQ$ vectorspace.
@@ -193,7 +189,8 @@
 	\bigskip
 	
 	By Lemma 1.7, it follows that
-	\[Tr_{\QQ(\zeta)/\QQ}(\zeta)b = trace(A) = -1, \quad N_{\QQ(\zeta)/\QQ}(\zeta) = (-1)^{d-1}A_{1, d-1} = (-1)^{d-1}(-1) = (-1)^{d}\]
+	\[Tr_{\QQ(\zeta)/\QQ}(\zeta) = trace(A) = -1, \quad N_{\QQ(\zeta)/\QQ}(\zeta) = (-1)^{p-1}A_{1, p-1} = (-1)^{p-1}\cdot 1 = (-1)^{p} = 1\]
+	since $p$ an odd prime number.
 	\pagebreak
 	
 \end{document}
