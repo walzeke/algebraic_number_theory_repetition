@@ -140,7 +140,19 @@
 		\[x\in \ZZ_K^* \Leftrightarrow N_{K/Q}(x) = \pm1.\]
 	\end{zz*}
 	\begin{proof}
+		We assume that  $x\in \ZZ_K^*.$ Then there exists a $y\in \ZZ_K\setminus \{0\},$ such that $xy = 1.$ Furthermore, by Lemma 1.27, it holds that $N_{K/\QQ}(x) \in \ZZ.$ By its mutliplicativity we can deduce that
+		\[1 = N_{K/\QQ}(x)N_{K/\QQ}(y), \text{ where } N_{K/\QQ}(x),N_{K/\QQ}(y)\in \ZZ.\]
+		It follows that $N_{K/\QQ}(x) = \pm1.$
 		
+		On the otherhand we assume that $N_{K/\QQ}(x) = \pm1.$ Let $\varphi_X:K\to K$ be the $\QQ-$ linear endomorphism, given by
+		\[y\mapsto xy.\]
+		Furtheremore let $O=\min(\QQ, x)\in \QQ[X].$ Since $x\in \ZZ_K,$ it holds that $P\in \ZZ[X].$ We know that $P$ is also the minimal polynomial of $\varphi_x.$ So by assumption, it holds that
+		\[P(0) = \det(\varphi_x - 0\cdot id) = N_{K/Q}(x) = \pm1.\]
+		We write $P = \sum_{k=0}^d = X^d + a_1X^{d-1} + \cdots + a_{d-1}X + a_d.$ Then the above equation implies that $a_d = \pm1$ and since $P(x) = 0$ we deuce that
+		\[x(x^{d-1} + a_1x^{d-2}+\cdots a_{d-2}x + a_{d-1}) =-a_d= \pm 1\]
+		This implies that 
+		\[x\cdot \left(x\cdot (x^{d-1} + a_1x^{d-2}+\cdots a_{d-2}x + a_{d-1})^2\right) = 1.\]
+		Since $\ZZ_K$ contains the $\ZZ$-module $\ZZ[x]$ we get $y = x\cdot (x^{d-1} + a_1x^{d-2}+\cdots a_{d-2}x + a_{d-1})^2\in \ZZ_K$ and it follows that $x\in \ZZ_K^*$ and we can conclude.
 	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
@@ -148,15 +160,11 @@
 	\section*{Aufgabe 3}
 	Let $m>2$ be square free integer with $m\equiv 2,3\pmod{4}$ and $K = \QQ(\sqrt{m}).$ Let $x\in \ZZ_K^*$ with $x\neq \pm1.$
 	\begin{zz*}
-		There are some $a,b\ZZ$ with $b\neq 0,$ satisfying that $b\neq 0$ and
+		There are some $a,b\in\ZZ$ with $b\neq 0,$ satisfying that
 		\[a^2 - mb^2 = 1.\]
 	\end{zz*}
 	\begin{proof}
-		We assume that  $x\in \ZZ_K^*.$ Then there exists a $y\in \ZZ_K\setminus \{0\},$ such that $xy = 1.$ Furthermore, by Lemma 1.27, it holds that $N_{K/\QQ}(x) \in \ZZ.$ By its mutliplicativity we can deduce that
-		\[1 = N_{K/\QQ}(x)N_{K/\QQ}(y), \text{ where } N_{K/\QQ}(x),N_{K/\QQ}(y)\in \ZZ.\]
-		It follows that $N_{K/\QQ}(x) = \pm1.$
 		
-		On the otherhand we assume that $N_{K/\QQ}(x) = \pm1.$
 	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
@@ -166,10 +174,41 @@
 	\begin{zz*}
 		It holds that 
 		\begin{enumerate}[label = (\roman*)]
-			\item $TR_{K/\QQ}(x) = Tr_{L/\QQ}(\varphi(x))$ for all $x\in K.$
+			\item $Tr_{K/\QQ}(x) = Tr_{L/\QQ}(\varphi(x))$ for all $x\in K.$
 			\item $\Delta_{K} = \Delta_{L}$
 		\end{enumerate}
 	\end{zz*}
+	\begin{proof}
+		Let $x\in K.$ By $K,L$ being isomorphic number fields, it holds that $d = [K:\QQ] = [L:\QQ].$ Then there exists a $\QQ$-basis $\mathcal{B} = (v_1,\dots, v_d)$ of $K.$ One can show that $\varphi$ fixes $\QQ$ (by $1\mapsto 1$ and expand this) and We get that $\varphi$ is a $\QQ$-linear isormophism. Therefore $\mathcal{C} = (w_1,\dots,w_d) = \varphi(\mathcal{B})$ is a $\QQ$-basis of $L.$ Evenmore, consider $K,L$ as $\QQ$-vectorspaces, we get that $T = \Mat_{\varphi, \mathcal{B},\varphi(\mathcal{B})}(\QQ)$ forms a basis transformation matrix. Let $A = \Mat_{\varphi_x, \mathcal{B}}(\QQ),$ where $\varphi_x:K\to K, y\mapsto xy.$
+		
+		Then let $\psi_{\varphi(x)}:L\to L, y\mapsto \varphi(x)y.$ We denote
+		\[B = \Mat_{\psi, \mathcal{C}}(\QQ) = \begin{pmatrix}
+			\psi_{\varphi(x)}(w_1)_{\mathcal{C}} & \cdots \psi_{\varphi(x)}(w_d)_{\mathcal{C}} 
+		\end{pmatrix}\]
+		Then by definition it holds That
+		\[\begin{split}
+			Tr_{K/\QQ}(x) &= trace(A)\\
+			Tr_{L/\QQ}(x) &= trace(B)
+		\end{split}\]
+		Furthermore, it holds for each $k\in \{1,\dots, d\},$ that
+		\[\psi_{\varphi(x)}(w_k) = \psi_{\varphi(x)}(\varphi(v_k)) = \varphi(x)\varphi(v_k)) = \varphi(xv_k) = \varphi(\varphi_x(v_k))\]
+		Thus
+		\[\psi_{\varphi(x)}(w_k)_{\mathcal{C}} = \varphi(\varphi_x(v_k))_{\mathcal{C}} = T\cdot \varphi_x(v_k)_{\mathcal{B}}\]
+		It follows that
+		\[\begin{split}
+			B &= \begin{pmatrix}
+			\psi_{\varphi(x)}(w_1)_{\mathcal{C}} & \cdots \psi_{\varphi(x)}(w_d)_{\mathcal{C}} 
+		\end{pmatrix} = \begin{pmatrix}
+		T\cdot \varphi_x(v_1)_{\mathcal{B}} & \cdots & T\cdot \varphi_x(v_d)_{\mathcal{B}}
+		\end{pmatrix}\\
+		&= T\cdot \begin{pmatrix}
+			\varphi_x(v_1)_{\mathcal{B}} & \cdots & \varphi_x(v_d)_{\mathcal{B}}
+		\end{pmatrix}\\
+		&= T\cdot A.
+		\end{split}\]
+		Then it holds that
+		\[\]
+	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
