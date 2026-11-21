@@ -219,7 +219,43 @@
 	\begin{zz*}
 		It holds that $m = n.$
 	\end{zz*}
-	
+	\begin{proof}
+		We denote $K = \QQ(\sqrt{m}), L = \QQ(\sqrt{n}).$
+		\begin{claim*}
+			For any $k\in \ZZ\setminus \{0,1\}$ square free, it holds for $F = \QQ(\sqrt{k})$ that
+			\[\Delta_{F} = \begin{cases}
+				4k &\text{ if } k\equiv 2,3\pmod{4}\\
+				k &\text{ if } k\equiv 1\pmod{4}
+			\end{cases}\]
+		\end{claim*}
+		If $k\equiv 2,3\pmod{4},$ we know that $(1,\sqrt{k})$ generates $\ZZ_F.$ So it holds by definition that
+		\[\Delta_{F} = \Delta_{F}(1,\sqrt{k}) = \det\begin{pmatrix}
+			Tr_{F/\QQ}(1) & Tr_{F/\QQ}(\sqrt{k})\\
+			Tr_{F/\QQ}(\sqrt{k}) & Tr_{F/\QQ}(5)
+		\end{pmatrix} = \det\begin{pmatrix}
+		2 & 0\\
+		0 & 2k
+		\end{pmatrix} = 4k\]
+		If $k\equiv 1\pmod{4},$ then we know that $\left(1,\frac{1+\sqrt{k}}{2}\right)$ generates $\ZZ_F.$ So it holds by definition that 
+		\[\Delta_{F} = \Delta_{F}\left(1,\sqrt{k}\right) = \det\begin{pmatrix}
+			2 & Tr_{F/\QQ}\left(\frac{1+\sqrt{k}}{2}\right)\\
+			Tr_{F/\QQ}\left(\frac{1+\sqrt{k}}{2}\right) & Tr_{F/\QQ}\left(\frac{1+k+2\sqrt{k}}{4}\right)
+		\end{pmatrix}\]
+		Then
+		\[Tr_{F/\QQ}\left(\frac{1+\sqrt{k}}{2}\right) = 2\cdot \frac{1}{2} = 1\]
+		and
+		\[Tr_{F/\QQ}\left(\frac{1+k+2\sqrt{k}}{4}\right) = 2\cdot \frac{1+k}{4} = \frac{1+k}{2}.\]
+		It follows that
+		\[\Delta_{F} = \det\begin{pmatrix}
+			2 & 1\\
+			1& \frac{1+k}{2}
+		\end{pmatrix} = 1+k - 1= k\]
+		and our claim follows.
+		
+		Then It holds by previous exercise, that $\Delta_K = \Delta_L.$ 
+		
+		Now we assume that $m\equiv1\pmod{4}$ and $n\equiv 2,3\pmod{4}$ or $m\equiv1\pmod{4}$ and $n\equiv 2,3\pmod{4}.$ This implies that either $m = 4n$ or $4m= n$ and therefore $4\mid m$ or $4\mid n.$ But since $m,n$ both are square free this is absurd. Therefore $m,n\equiv 1\pmod{4}$ or $m,n\equiv 2,3\pmod{4}.$ This implies that $4m=4n$ or $m=n.$ Both cases imply $m=n$ and we can conclude.
+	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
