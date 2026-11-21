@@ -179,35 +179,37 @@
 		\end{enumerate}
 	\end{zz*}
 	\begin{proof}
-		Let $x\in K.$ By $K,L$ being isomorphic number fields, it holds that $d = [K:\QQ] = [L:\QQ].$ Then there exists a $\QQ$-basis $\mathcal{B} = (v_1,\dots, v_d)$ of $K.$ One can show that $\varphi$ fixes $\QQ$ (by $1\mapsto 1$ and expand this) and We get that $\varphi$ is a $\QQ$-linear isormophism. Therefore $\mathcal{C} = (w_1,\dots,w_d) = \varphi(\mathcal{B})$ is a $\QQ$-basis of $L.$ Evenmore, consider $K,L$ as $\QQ$-vectorspaces, we get that $T = \Mat_{\varphi, \mathcal{B},\varphi(\mathcal{B})}(\QQ)$ forms a basis transformation matrix. Let $A = \Mat_{\varphi_x, \mathcal{B}}(\QQ),$ where $\varphi_x:K\to K, y\mapsto xy.$
-		
-		Then let $\psi_{\varphi(x)}:L\to L, y\mapsto \varphi(x)y.$ We denote
-		\[B = \Mat_{\psi, \mathcal{C}}(\QQ) = \begin{pmatrix}
-			\psi_{\varphi(x)}(w_1)_{\mathcal{C}} & \cdots \psi_{\varphi(x)}(w_d)_{\mathcal{C}} 
-		\end{pmatrix}\]
-		Then by definition it holds That
-		\[\begin{split}
-			Tr_{K/\QQ}(x) &= trace(A)\\
-			Tr_{L/\QQ}(x) &= trace(B)
-		\end{split}\]
-		Furthermore, it holds for each $k\in \{1,\dots, d\},$ that
-		\[\psi_{\varphi(x)}(w_k) = \psi_{\varphi(x)}(\varphi(v_k)) = \varphi(x)\varphi(v_k)) = \varphi(xv_k) = \varphi(\varphi_x(v_k))\]
-		Thus
-		\[\psi_{\varphi(x)}(w_k)_{\mathcal{C}} = \varphi(\varphi_x(v_k))_{\mathcal{C}} = T\cdot \varphi_x(v_k)_{\mathcal{B}}\]
-		It follows that
-		\[\begin{split}
-			B &= \begin{pmatrix}
-			\psi_{\varphi(x)}(w_1)_{\mathcal{C}} & \cdots \psi_{\varphi(x)}(w_d)_{\mathcal{C}} 
-		\end{pmatrix} = \begin{pmatrix}
-		T\cdot \varphi_x(v_1)_{\mathcal{B}} & \cdots & T\cdot \varphi_x(v_d)_{\mathcal{B}}
-		\end{pmatrix}\\
-		&= T\cdot \begin{pmatrix}
-			\varphi_x(v_1)_{\mathcal{B}} & \cdots & \varphi_x(v_d)_{\mathcal{B}}
-		\end{pmatrix}\\
-		&= T\cdot A.
-		\end{split}\]
-		Then it holds that
-		\[\]
+		\begin{enumerate}[label=(\roman*)]
+			\item Let $x\in K.$ By $K,L$ being isomorphic number fields, it holds that $d = [K:\QQ] = [L:\QQ].$ Then there exists a $\QQ$-basis $\mathcal{B} = (v_1,\dots, v_d)$ of $K.$ One can show that $\varphi$ fixes $\QQ$ (by $1\mapsto 1$ and expand this) and we get that $\varphi$ is a $\QQ$-linear isormophism. Therefore $\mathcal{C} = (w_1,\dots,w_d) = \varphi(\mathcal{B})$ is a $\QQ$-basis of $L.$ 
+			
+			Then let
+			\[\begin{array}{cllll}
+				A &= \Mat_{f_x,\mathcal{B}} &= \left(\begin{array}{ccc}
+					f_x(v_1)_{\mathcal{B}} & \cdots &f_x(v_d)_{\mathcal{B}}
+				\end{array}\right) & \text{where} &f_x: K\to K, y\mapsto xy\\
+				B &= \Mat_{g_{\varphi(x)},\mathcal{B}} &= \left(\begin{array}{ccc}
+					g_{\varphi(x)}(w_1)_{\mathcal{C}} & \cdots &g_{\varphi(x)}(w_d)_{\mathcal{C}}
+				\end{array}\right) & \text{where} &g_{\varphi(x)}: L\to L, y\mapsto \varphi(x)y
+			\end{array}\]
+			Then it holds by definition, that
+			\[Tr_{K/\QQ}(x) = trace(A), \quad Tr_{L/\QQ}(\varphi(x)) = trace(B)\]
+			Then it holds for each $k\in \{1,\dots, d\},$ that
+			\[\begin{split}
+				g_{\varphi(x)}(w_k)_{\mathcal{C}} &= g_{\varphi(x)}(\varphi(v_k))_{\mathcal{C}} = [\varphi(x)\cdot \varphi(v_k)]_{\mathcal{C}} = [\varphi(x\cdot v_k)]_{\mathcal{C}} = \underbrace{\Mat_{\mathcal{C},\mathcal{B}}(\varphi)}_{=I_d}\cdot [x\cdot v_k]_{\mathcal{B}}\\
+				&= f_x(v_k)_{\mathcal{B}}
+			\end{split}\]
+			So it follows that
+			\[B = \left(\begin{array}{ccc}
+				g_{\varphi(x)}(w_1)_{\mathcal{C}} & \cdots &g_{\varphi(x)}(w_d)_{\mathcal{C}}
+			\end{array}\right) = \left(\begin{array}{ccc}
+				f_x(v_1)_{\mathcal{B}} & \cdots &f_x(v_d)_{\mathcal{B}}
+			\end{array}\right) = A\]
+			So as a consequence it follows that
+			\[Tr_{K/\QQ}(x) = trace(A) = trace(B)= Tr_{L/\QQ}(\varphi(x)).\]
+			\item We know that for any $x\in K,$ there exists a $a\in \ZZ\setminus\{0\},$ such that $ax\in \ZZ_K.$ So we may assume that $(v_1,\dots, v_d)$ from (i) generates $\ZZ_K.$ Then by exercise $4$ of sheet $3$ we even get that $(w_1,\dots, w_d)$ generates $\ZZ_L.$ By (i) we get then that
+			\[\Delta_K = \Delta_K(v_1,\dots, v_d) = \Delta_L(w_1,\dots, w_d) = \Delta_L\]
+			and we can conclude.
+		\end{enumerate}
 	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
