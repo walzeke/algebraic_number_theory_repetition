@@ -82,6 +82,8 @@
 \newcommand{\stab}{\mathrm{stab}}
 \newcommand{\ord}{\mathrm{ord}}
 \newcommand{\id}{\mathrm{id}}
+\newcommand{\Zw}{\ZZ[\omega]}
+\newcommand{\ZZw}{\ZZ+\omega\ZZ}
 \linespread{1.2}
 
 \begin{document}
@@ -92,6 +94,27 @@
 		There exists a $m\in \ZZ\setminus \{0,1\}$ that is square free such that
 		\[K = \QQ(\sqrt{m}).\]
 	\end{zz*}
+	\begin{proof}
+		Let $a\in K\setminus \QQ$. Then $K = \QQ(a)$ since $[K:\QQ] = 2,$ this also implies that $K/\QQ$ is normal and furthermore, it is Galois since $char(\QQ) = 0.$ This implies that $Gal(K/\QQ) = \{id, \sigma\}.$ Since $a\in K\setminus\QQ,$ the separability of the minimal polynomial of $a$ implies that $\sigma(a)\neq a.$ Then we define
+		\[b = a-\sigma(a)\in K.\]
+		Since the order of this Galois group is $2$ it holds that
+		\[\begin{split}
+			\sigma(b) = \sigma(a) - a &= -b\\
+			\sigma(b^2) =(\sigma(b))^2 &=b^2 
+		\end{split}\]
+		But this implies that $b\notin \QQ$ since $char(\QQ) \neq 2$ thus $K = \QQ(b).$ And that $b^2 \in K^{Gal(K/\QQ)} = K^{\Aut_{\QQ}(K)} = \QQ.$
+		
+		There exist $n,m\in \ZZ$ coprime such hat $b^2 = \frac{n}{m}.$ Since $\ZZ$ forms a UFD, there exist $p_1,\dots, p_r,q_1,\dots q_s\in \ZZ$ dstinct primes, such that $n = \prod_{i=1}^rp_i^{e_i}, m  = \prod_{i=1}^sq_i^{f_i}.$ Then we consctruct a $l\in \ZZ$ as follows:
+		\[l = \prod_{i=1}^rp_i^{t_i}\prod_{i=1}^sq_i^{2f_i},\text{ where } t_i = \begin{cases}
+		e_i - 1 &\text{ if } e_i\equiv 1\pmod{2}\\
+		e_i &\text{ if } e_i\equiv 0\pmod{2}
+		\end{cases}
+		\]
+		\[b^2 = \frac{n}{m} = \frac{\tilde{n}}{sm}.\]
+		By construction, it holds that $\tilde{n} = \frac{n}{m}\cdot l \in \ZZ$ is square-free, where $\sqrt{l} \in \QQ.$ It follows that
+		\[K = \QQ(b) = \QQ\left(\sqrt{\frac{n}{m}}\right) = \QQ\left(\sqrt{l}\sqrt{\frac{n}{m}}\right) = \QQ\left(\sqrt{l\cdot\frac{n}{m}}\right) = \QQ\left(\sqrt{\tilde{n}}\right).\]
+		And we can conclude.
+	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
@@ -100,11 +123,22 @@
 	\subsection*{(i)}
 	Let $p>2$ be a prime number and let $k\in \ZZ$ satisfying that
 	\[p\mid k^2 - k + \frac{1-m}{4}.\]
+	Since $m\equiv 1\pmod{4},$ it holds for $\omega = \frac{1+\sqrt{m}}{2},$ that $\ZZ_K = \Zw =\ZZw.$ Furthermore, since $m<0,$ we get that $K$ can be embedded to $\CC$ which gives us, that $\mathrm{Hom}_{\QQ}(K\to\bar{K}) = \{id, \sigma:\sqrt{m}\mapsto -\sqrt{m}\}.$ Since $-\sqrt{m}$ must be the second root of The minimalpolynomial of $\sqrt{m}.$ This gives us, that for any $x = (x_1,x_2)$ where we consider $K$ as $2$ dimensional $\QQ$ vectorspace, that $N_{K/\QQ}(x) = x\cdot\sigma(x) = (x_1,x_2)(x_1,-x_2)= x\bar{x} = x_1^2 + (-m)x_2^2,$ where $\bar{x}$ is the complx conjugation.
 	\begin{zz*}
 		It holds that $p$ is not prime in $\ZZ_K.$
 	\end{zz*}
 	\begin{proof}
-		content...
+		It holds for $P = X^2 - X + \frac{1-m}{4}\in\QQ[X],$ that
+		\[P(\omega) = \left(\frac{1+\sqrt{m}}{2}\right)^2 - \frac{1+\sqrt{m}}{2} + \frac{1-m}{4} = \frac{1+m +2\sqrt{m} - 2-2\sqrt{m} + 1 -m}{4} = 0\]
+		Then since $K\subseteq \CC,$ it holds that $\bar{\omega} = 1-\omega$ is the second root of $P.$ It follows that
+		\[P = (X-\omega)(X-\omega') \text{ in } \QQ[X]\]
+		By assumption there is a $k\in\ZZ,$ such hat $p\mid P(k) = (k-\omega)(k-\omega')$ in $\ZZ.$
+		
+		We assume that $p$ is prime in $\ZZ_K.$ But this implies that either $k-\omega\in p\ZZ_K$ or $k+\omega'\in p\ZZ_K.$ But this means that there exists $a\in \ZZ_K,$ such that
+		\[k-\omega = ap \text{ or }k-\omega' = ap.\]
+		If $k-\omega' = k-1+\omega = ap\in \ZZ_K,$ it follows that
+		\[\frac{k-1}{p} + \frac{\omega}{p}\in \ZZ_K = \ZZ_K + \ZZ\omega.\]
+		Since $(1,\omega)$ forms a $\ZZ$-basis of $\ZZ_K,$ this implies that $\frac{1}{p}\in \ZZ$ but this is absurd. The other case implies similary that $\frac{-1}{p}\in \ZZ$ so it follows that $p$ can not be prime in $\ZZ_K.$
 	\end{proof}
 	
 	\subsection*{(ii)}
@@ -114,7 +148,7 @@
 		There exist $u,v\in \ZZ_K$ satisfying that $p = uv$ and $N_{K/\QQ}(u) = p.$
 	\end{zz*}
 	\begin{proof}
-		content...
+		By assumption is $\ZZ_K$ factorial. Then by (i) it holds that $p$ is not prime in $\ZZ_K,$ therefore not irreducible. This implies the existence of $u,v\in \ZZ_K\setminus(\ZZ_K^*\cup \{0\}),$ such that $p = uv.$ But then, we know that the Norm of a field extension is multiplicative thus $p = N_{K/\QQ}(p) = N_{K/\QQ}(uv) = N_{K/\QQ}(u)N_{K/\QQ(v)}.$ Since $p$ is prime in $\ZZ$ We may assume that $N_{K/\QQ}(u) = \pm u.$ But $m$ being negative implies (as argued in the beginnging) that $N_{K/\QQ}(u) = p$ and we can conclude.
 	\end{proof}
 	
 	\subsection*{(iii)}
@@ -123,18 +157,38 @@
 		This yields that $p\geq \frac{1-m}{4}.$
 	\end{zz*}
 	\begin{proof}
-		content...
+		Since $\ZZ_K = \ZZw,$ there exist $a,b\in \ZZ,$ such that $u = a+b\sqrt{m},$ and it holds that
+		\[p = a^1 + b^2(-m).\]
+		Since $p\in \ZZ$ is prime it follows that $a,b\neq 0,$ thus $a^2\geq 1$ and $b^2(-m) \geq -m$ This implies that
+		\[p = a^2 + (-m)b^2\geq 1-m\geq \frac{1-m}{4}\]
+		and we can conclude.
 	\end{proof}
 	
 	\subsection*{(iv)}
 	Let $m<-3$ be an integer. 
 	\begin{zz*}
 		Every number of the form
-		\[k^2-k+\frac{1-m}{4} \text{ with } k\in \{0,1,\dots, \frac{-3-m}{4}\}\]
+		\[k^2-k+\frac{1-m}{4} \text{ with } k\in \left\{0,1,\dots, \frac{-3-m}{4}\right\}\]
 		forms a prime number of $\ZZ.$
 	\end{zz*}
 	\begin{proof}
-		content...
+		Let $k\in \left\{0,1,\dots, S-1\right\},$ where $S = \frac{1-m}{4} = \frac{-3-m}{4}+1.$
+		\begin{claim}
+			\label{claim}
+			It holds that $S \in \ZZ$ with $S-1\geq 1.$
+		\end{claim}
+		Since $m\equiv 1\pmod{4},$ it holds that $4\mid -3 -m,$ thus $S-1\in \ZZ,$ and since $m<-3,$ thus $-m>3$ and therefore $-m \geq 7$ it holds that $S-1 = \frac{-3-m}{4}\geq \frac{4}{4}\geq1$ and our claim follows.
+		
+		Let $N = k^2-k+\frac{1-m}{4}.$ We assume that $N$ is not prime. But then we can find the smallest prime divisor $p\in \ZZ_{>0}$ of $N,$ where $p\neq N.$ It follows that $p^2\leq N$ and therefore that
+		\begin{equation}
+			\label{eq:1}
+			\begin{split}
+				p&\leq \sqrt{N} = \sqrt{k(k-1)+\frac{1-m}{4}} \leq \sqrt{\left(S - 1\right)\left(S - 2\right)+S}\leq \sqrt{\left(S^2 - 3S +2\right) +S}\\
+				&=\sqrt{S^2 - 2S +2} = \sqrt{S^2 - 2\underbrace{(S-1)}_{\leq 1}}\\
+				&\leq \sqrt{S^2} = S = \frac{1-m}{4}.
+			\end{split}
+		\end{equation}
+		But there exist by (ii), some $u\in \ZZ_K,$ such that $N_{K/\QQ}(u) = p.$ By (iii) it follows that $p\geq \frac{1-m}{4} = S$ but this is a direct contradiction to \eqref{eq:1}. It follows that there does not exist such $p\in \ZZ$ implying that $N$ must be prime in $\ZZ.$
 	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
@@ -148,7 +202,7 @@
 		\begin{enumerate}
 			\item [(ii)] For any $a,b,c\in \QQ,$ it holds that 
 			\[N_{K/\QQ}(a+bx+cx^2) = a^3+mb^3+m^2c^3-3mabc.\]
-			\item [(iii)] We assume that $m = 2,$ thus $x^3 = 2.$
+			\item [(iii)] We assume that $m = 2.$
 			
 			Then it holds that $1-x\in \ZZ_K^*$ and the diophantine equation
 			\begin{equation}
@@ -158,10 +212,30 @@
 			has infinite many equations $(a,b,c)\in \ZZ^3$
 		\end{enumerate}
 	\end{zz*}
-	\pagebreak
-	
-	\section*{Aufgabe 4}
-	
+	\begin{proof}
+		\begin{enumerate}
+			\item [(ii)] We know that $\QQ(\sqrt[3]{m})\simeq \QQ(x)$ thus by the arguments we made in sheet 4 it holds that
+			\[\begin{split}
+				N_{K/\QQ}(a+bx+cx^2) &= \det\left(\begin{array}{ccc}
+				a & mc &mb\\
+				b & a & mc\\
+				c & b & a
+			\end{array}\right)\\
+			&= a^3(a^2-mbc) - b(mca-mb^2) + c(m^2c^2-abm)\\
+			&= a^3 + mb^3 +m^2c^3 -3mabc
+			\end{split}\]
+			\item [(iii)] Since $m=2,$ it holds that $x$ is a root of $X^3-m.$ Therefore $x\in \ZZ_k.$ Since $\ZZ_K$ A ring it follows that $1-x\in \ZZ_K.$ Then by (ii) it holds that 
+			\begin{equation}
+				\label{eq:2}
+				N_{K/\QQ}(1-x) = 1+2(-1)^3 = 1-2 = -1.
+			\end{equation}
+			 It follows that $1-x\in\ZZ_K^*$ by sheet 4.
+			 
+			 By \eqref{eq:2}, and the mutliplicativity of the norm, it holds that 
+			 \[N_{K/\QQ}((1-x)^{2l}) = 1\]
+			 Then we know that there is a isomorphism $\Phi:\ZZ_K\to \ZZ^3,$ thus $M = \Phi\left(\{a + bx +cx^2\in \ZZ_k\mid a + bx +cx^2 = (1-x)^{2l},\text{ for a } l\in \NN\}\right)$ forms the set of solutions of \eqref{eq:s3_ex3_3}. Then we claim that $M$ is infinite. Indeed, assuming $M$ is finite, it holds that $(1-x)$ has finite order in $\ZZ_K^*.$ i.e. there exists a $l\in \NN,$ such that $(1-x)^{2l} = 1.$ Since this is independing of embedding we can take $x = \sqrt[3]{2}.$ But then $|1-x|\in (0,1)$ hence, there can not be such $l\in \NN$ and we can conclude the infiniteness of $M.$
+		\end{enumerate}
+	\end{proof}
 	\pagebreak
 	
 \end{document}
