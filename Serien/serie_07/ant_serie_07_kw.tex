@@ -85,21 +85,117 @@
 \linespread{1.2}
 
 \begin{document}
-	
 	\section*{Aufgabe 1}
-	
+	Let $K = \QQ(2^{1/3})$. We know from Serie 6 and earlier problem sets that $[K:\QQ] = 3$ and $\ZZ_K = \ZZ[2^{1/3}]$.
+	We want to factorize the ideals $3\ZZ_K$, $7\ZZ_K$, and $11\ZZ_K.$ Fist We note that $\ZZ_K$ is monogensch hence, $p\nmid [\ZZ_K: \ZZ[\sqrt[3]{2}]]$ for any prime number $p\in \ZZ.$ Furthermore we note that,
+	\[A = \min(\QQ, \alpha) = X^3 - 2\]
+	for $\alpha = \sqrt[3]{2}.$
+	\begin{enumerate}
+		\item $3\ZZ_K:$ 
+		
+		It holds that $A$ is irreducible in $\FF_3$ since there is no root in $\FF_3,$ it follows that $3\ZZ_K$ is prime.
+		\item $7\ZZ_K:$ 
+		
+		Since $\pm1^3\equiv \pm1, \pm2^3\equiv \pm 8, \pm 3^3\equiv \pm 1\pmod{7},$ it follows that $A$ has no roots in $\FF_7,$ implying that $7\ZZ_K$ is prime as well.
+		\item $11\ZZ_K:$ It holds that
+		\[A = (X^3-2) = (X^2-4X+5)(X+4)\in \FF_{11}[X]\]
+		where $A_1 = (X^2-4X+5),A_2 = (X+4)\FF_{11}[X]$ are irreducible.
+		It holds that
+		\[P_1 = (11,A_1(\alpha)) = (11, \alpha^2 - 4\alpha +5),\qquad P_2 = (11,A_2(\alpha)) = (11, \alpha+4)\]
+		are the primeideal such that $11\ZZ_K = P_1P_2.$
+	\end{enumerate}
 	\pagebreak
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	
 	\section*{Aufgabe 2}
+	Let $p$ be a prime number, $K = \QQ(\zeta)$ the $p$-th cyclotomic field with a primitive $p$-th root of unity $\zeta$. Let $\ell \neq p$ be another prime number and $Q \subseteq \ZZ_K$ a prime ideal divisor of $\ell\ZZ_K$.
 	
+	\subsection*{(i)}
+	\begin{zz*}
+		$\zeta^a - 1 \notin Q$ if $a \in \ZZ$ is coprime to $p$.
+	\end{zz*}
+	\begin{proof}
+		First, we remember that $\Phi_p = \prod_{i=1}^{p-1}(X-\zeta^i) = 1+\zeta\cdots \zeta^{p-1}\in \ZZ_K[X],$ since $(1,\zeta,\dots, \zeta^{p-2})$ forms a basis of $\ZZ_K$ as $\ZZ$-module. Then it holds that
+		\[p = \Phi_p(1) = \prod_{i=1}^{p-1}(1-\zeta^i)\]
+		And since $a,p$ are coprime, we may assume that $0<a<p.$ (since $\langle \zeta \rangle$ forms a mutliplicative group of order $p.$) This gives us, that
+		\[(\zeta^a - 1) = -(1-\zeta^a)\mid \Phi_p(1) = p\]
+		
+		We assume that $\zeta^a - 1\in \QQ.$ Since $Q$ an ideal in $\ZZ_K,$ this implies that $p\in Q.$ But then $l,p\in Q,$ where $l,q$ distinct primes therefore coprime. Relation of bezout implies that $\ZZ_K = (\gcd(l,p)) = l\ZZ_k + p\ZZ_k\subseteq Q.$ But $Q$ being prime, thisis absurd. It follows that $\zeta^a - 1\notin Q.$
+	\end{proof}
+	\subsection*{(ii)}
+	We define $\ord(l) = f$ in $\FF_p^{\times}.$
+	\begin{zz*}
+		$f \mid f(Q)$, where $f(Q)$ is the residue degree of $Q$.
+	\end{zz*}
+	\begin{proof}
+		Since $l\in Q,$ we know that $\ZZ_K/Q$ has characteristic $l$ and We get by definition that $N(Q) = \#\left(\ZZ_K/Q\right) = l^{f(Q)}.$ It follows that $\zeta^{l^{f(Q)}} = \zeta$ in $\ZZ_K/Q.$  But then since $\zeta$ a root of unity so in particular a unit of $\ZZ_K,$ and since $Q$ a proper ideal of $\ZZ_K,$ gives $\zeta\neq 0$ in $\ZZ_K/Q$ we can imply that
+		\[\zeta^{l^{f(Q)}-1} -1\in Q.\] 
+		But by (i) this imply that $p\mid l^{f(Q)}-1,$ giving us $l^{f(Q)} \equiv 1\pmod{p}.$
+		
+		It follows that $f\mid f(Q),$ since $f = \ord(l).$
+	\end{proof}
 	\pagebreak
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	
-	\section*{Aufgabe 3}
+	\subsection*{Aufgabe 3}
+	Let $K$ be a number field and $n \in \NN = \{1, 2, 3, \dots\}$. For each $n\in \NN,$ we denote
+	\[
+	M_n = \{I \subseteq \ZZ_K : I \text{ is an ideal with } \mathrm{N}(I) = n\}.
+	\]
+	And from Serie 6 Aufgabe 3, we know that it is finite. For each $n\in \NN,$ we denote $a_n = \#(M_n).$
 	
-	\pagebreak
-	
-	\section*{Aufgabe 4}
-	
-	\pagebreak
+	\subsection*{(i)}
+	\begin{zz*}
+		$a_{mn} = a_m a_n$ for all coprime $m, n \in \NN$.
+	\end{zz*}
+	\begin{proof}
+		Let $m,n\in \NN$ be coprime. Then we define a map
+		\[\Phi: M_m\times M_n\to M_{mn},\quad (I,J)\mapsto IJ.\]
+		Since we know that the norm is mutliplicative, we get that this map is well defined.
+		\begin{claim*}
+			It holds that $\Phi$ is bijective.
+		\end{claim*}
+		
+		Let $\{P_1,\dots, P_g\}, \{Q_1,\dots, Q_h\}\in \mathcal{P}(\ZZ_K)$ be each a collection of pairwise distinct prime ideals such that
+		\[m\ZZ_K = \prod_{i=1}^gP_i^{e_i},\quad n\ZZ_K= \prod_{i=1}^{h}Q_i^{f_i},\qquad e_i,g_i\geq 1.\]
+		Then since $n,m$ are coprime it follows that $P_i \nmid n\ZZ_K$ and $Q_i\nmid m\ZZ_K$ for all $i.$ Otherwise there is a $i,$ such that $N(P_i)\mid N(I),N(J),$ thus $N(P_i)\mid n,m$ since $P_i$ a proper ideal, it holds that $N(P_i)>1,$ contradicting to $m,n$ being coprime. Similary if there is a $Q_i,$ that divides $n\ZZ_K$ and $m\ZZ_k.$ This implies that $P_1,\dots, P_g, Q_1,\dots, Q_h$ are pairwise distinct.
+		Then it holds that
+		\[mn\ZZ_K = \prod_{i=1}^gP_i^{e_i}\prod_{i=1}^hQ_i^{f_i}\]
+		is the unique prime ideal decomposition.
+		
+		Let $U\in M_{mn}.$ Then $U\mid mn\ZZ_K$ thus we can write
+		\[U = \prod_{i=1}^{g}P_i^{e'_i}\prod_{i=1}^{h}Q_i^{f'_i}, \text{ where } 0\leq e'_i\leq e_i,\ 0\leq f'_i\leq f_i\] 
+		
+		By uniqueness of prime ideal decomposition, it holds that there exist unique ideals $I,J\subseteq \ZZ_K,$ such that  $I\mid m\ZZ_K,\ J\mid n\ZZ_K$ And $IJ = U.$ It follows, that $I,J$ are given by
+		\[I = \prod_{i=1}^{g}P_i^{e'_i},\quad J = \prod_{i=1}^{h}Q_i^{f'_i}.\]
+		It is left to show that $N(I) = m, N(J) = n.$ First, we note that $I\mid m\ZZ_K, I\mid n\ZZ_K$ thus
+		\[N(I)\mid N(m\ZZ_K) = m^{[K:\QQ]},\quad N(J)\mid N(n\ZZ_K)=n^{[K:\QQ]}.\]
+		This implies that $m$ contains all prime divisors of $N(I)$ And that $n$ contains all prime divisors of $N(J)$
+		But 
+		\[N(U) = mn = N(I)N(J)\]
+		If $N(I)\nmid m,$ then $N(I)$ contains a prime divisor $p,$ such that $p\mid n,m.$ But this is by $m,n$ being coprime absurd. It follows that $N(I)\mid m, N(J)\mid n$ and therefore $N(I)=m, N(J) = n,$ hence $(I,J)\in M_m\times M_n$ and our claim follows. By our claim, it follows that
+		\[a_{mn} = \#(M_{mn}) = \#(M_m)\#M_n = a_ma_n\]
+		and we can conclude.
+	\end{proof}
+	\subsection*{(ii)}
+	Let $K/\QQ$ have degree $2$ and let $p$ be a prime number.
+	\begin{zz*}
+		$a_p \le 2$.
+	\end{zz*}
+	\begin{proof}
+		Let $M_p = \{I\subseteq \ZZ_K\mid N(I) = p.\}$ Then $a_p = \#(M_p).$ Then as we argued before, for any $I\in M_p,$ it holds that $N(I)\in I,$ thus $p\ZZ_K\subseteq I,$ and therefore $I\mid p\ZZ_K$ and it follows that $M_p\subseteq \{I \subseteq \ZZ_K: I\mid p\ZZ_K\}.$ But then $I\subseteq \ZZ_K$ ideal having $N(I) = p$ implies that $I$ forms a prime ideal. So we can write
+		\[M_p = \{I\subseteq\ZZ_K \mid I\in \{P_1,\dots, P_g\}\} = {P_1,\dots,P_g}\]
+		where $p\ZZ_K = P_1\cdots P_g$ is the unique prime ideal decomposition of $p\ZZ_K.$
+		\begin{claim*}
+			There exists $P_1,\dots, P_g,$ where $g\leq 2$ (so maximal $2$) non zero primeideals in $\ZZ_K$ (no need to be distinct) such that $p\ZZ_K = \prod_{i=1}^{g}P_i.$
+		\end{claim*}
+		This claim implies 
+		\[a_p = \#(M_p)=g \leq 2.\]
+		And our statement follows. It is left to prove above claim.
+ 
+		By earlier exercise, we know that there exists a square free $\alpha\in K,$ such that $K=\QQ(\alpha).$ Then let $A = \min(\QQ, \alpha)\in \QQ[X],$ where $\deg(A) = 2.$ Since $A$ is monic it holds that $\deg(\bar{A}) = 2,$ for $\bar{A} = A$ in $\FF_p[X].$ By degree-argument, there exists $\bar{A}_1,\dots, \bar{A}_g\in \FF_P[X],$ irreducible factors of $\bar{A},$ where $g\leq2.$ Then we know that $\ZZ_K$ is monogenic, thus we may apply Satz 3.4 on $p$ and we get that
+		\[p\ZZ_K = (p, A_1(\alpha))\cdots (p,A_g(\alpha))\]
+		Is the prime ideal decomposition. For denoting $P_i = (p,A_i(\alpha))\ZZ_K$ our claim follows.
+	\end{proof}
 	
 \end{document}

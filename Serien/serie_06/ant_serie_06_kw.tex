@@ -96,6 +96,9 @@
 			\item Let $K\subseteq R$ be some ideal satisfying that $I,J\mid K.$ Then $\gcd(I,J)\mid K.$
 		\end{enumerate}
 	\end{zz*}
+	\begin{proof}
+		Already done in semester on paper all follow basically by definition
+	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
@@ -109,6 +112,15 @@
 			\item $\ZZ[\sqrt{3}i]$ is not Dedekind.
 		\end{enumerate}
 	\end{zz*}
+	\begin{proof}
+		\begin{enumerate}[label = (\arabic*)]
+			\item Assuming $I = (2),$ it holds that $1+\sqrt{-3}\in 2\ZZ[\sqrt{-3}],$ giving us $\frac{1}{2} + \frac{\sqrt{3}}{2}i\in \ZZ[\sqrt{3}i] = \ZZ+\ZZ\sqrt{3}i\ZZ.$ But since $\frac{1}{2}\notin \ZZ,$ this is absurd. It follows that $I\neq (2).$
+			\item Let $a\in (2, 1+\sqrt{3}i).$ Then $a$ is a finite sum of elements having form $2\cdot 2 z, 2(1+\sqrt{3}i)z$ or $(1+\sqrt{3}i)^2 = 2(2+\sqrt{3}i)z$ for a $z\in \ZZ.$ Since $2z, (1+\sqrt{3}i), (2+\sqrt{3}i)\in I$ for any $z\in \ZZ,$ it follows that these elements lie in $2I.$ The inclusion $I^2\subseteq 2I$ follows. On the otherhand, since $2\in I,$ it follows that
+			\[2I\subseteq (2)I\subseteq I^2.\]
+			 The other incluion follows therefore its equality.
+			 \item Assuming $\ZZ[\sqrt{3}i]$ is Dedekind, there exists for $(2), I$ each a unique prime ideal decomposition, since $(2)\neq I$ by (i), they need to differ but by (ii) it follows that $I^2 = 2I$ which gives two different prime ideal decomposition for $I^2$ which follows in a contradiction. Therefore, $\ZZ[\sqrt{3}i]$ can not be Dedekind.
+		\end{enumerate}
+	\end{proof}
 	 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
@@ -118,6 +130,13 @@
 	\begin{zz*}
 		Then $M$ is finite.
 	\end{zz*}
+	\begin{proof}
+		For any $I\in M,$ it holds that $n = N(I) \in I.$ But this implies that $n\ZZ_K\subseteq I,$ thus $I\mid \ZZ_K,$ for any $I\in M,$ since $\ZZ_K$ is Dedekind. Therefore, we can write $M$ as
+		\[M \subseteq \{I\subseteq \ZZ_K\mid I \text{ an ideal such that } I\mid n\ZZ_K\}\]
+		Since $\ZZ_K$ is Dedekind, we can write $n\ZZ_K = \prod_{i=1}^{g}P_i^{e_i},$ for $P_1,\dots ,P_g\subseteq \ZZ_K$ being distinct prime ideal and $e_i\geq1.$ Then it holds for any $I\in M,$ that $I\mid \prod_{i=1}^{g}P_i^{e_i},$ implying that $I = \prod_{i=1}^gP_i^{f_i},$ where $0\leq f_i\leq e_i.$ It follows that
+		\[\#(M) \leq \prod_{i=1}^{g}(e_i+1)<\infty\]
+		and we can conclude.
+	\end{proof}
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\pagebreak
 	
@@ -134,6 +153,24 @@
 			\item [(vi)] $\ZZ_K = \ZZ[x]$ if $m\equiv 2,4,5,7\mod{9}.$
 		\end{enumerate}
 	\end{zz*}
+	\begin{proof}
+		\begin{enumerate}[label=(\roman*)]
+			\item From sheet 5 we know that the matrix of the endomorphism $\varphi_x:K\to K, y\mapsto xy,$ with respect to the basis $(1,x,x^2)$ is 
+			\[A = \left(\begin{array}{ccc}
+				a & mc &mb\\
+				b & a & mc\\
+				c & b & a
+			\end{array}\right)\]
+			It follows that $Tr_{K/\QQ}(z) = trace(A) = 3a.$ Since $z$ is integral by assumption it follows that $3a = Tr_{K/\QQ}(z)\in \ZZ$ so (i) follows.
+			\item By Structure theorem, we know that $\ZZ_k, \ZZ[x]$ are $3$-dimensional lattices and that there is a isomorphism $\ZZ_K\simeq \ZZ^3.$ Then let $(y_1,y_2,y_3)$ be a basis of $\ZZ_k.$ And let $A$ be the transformation matrix $A\in \Mat_3(\ZZ),$ from $(y_1,y_2,y_3),$ to $(1, x, x^2).$ Then by the above isomorphism we get that $\ZZ[x]\simeq A(\ZZ^3).$ It follows that
+			\[\#(\ZZ_k/\ZZ[x]) = \#(\ZZ^3/(A(\ZZ^3))) = |\det(A)| = d.\]
+			Then by sheet 4 we know that $\Delta_{K/\QQ}(1,x,x^2) = -3^3m^2$ and by Lemma 1.33 (ii), it holds that
+			\[-3^3m^2 = \Delta_{K/\QQ}(1,x,x^2) = \det(A)^2\Delta_{K/\QQ}(y_1,y_2,y_3)\]
+			But this implies that $d^2\mid 3^3m^2.$ Since $3$ prime, $3\nmid m,$ we have that $3,m$ are coprime, therefore $d^2\mid 3^3$ or $d^2\mid m^2,$ thus $d = 3$ or $d\mid m$ giving us $d\mid 3m.$
+			due to time reasons I finish here.
+			\item
+		\end{enumerate}
+	\end{proof}
 	
 	\pagebreak
 	
